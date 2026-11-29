@@ -1,93 +1,94 @@
 #include <iostream>
 using namespace std;
-class Node{
+class Dnode{
 public:
     int data;
-    Node* next;
-    Node(int val){
-        data = val;
-        next = NULL;
+    Dnode* prev , *next;
+    Dnode(int value){
+        data = value;
+        prev = next = NULL;
     }
 };
-class SinglyLL{
+class DoublyLL{
 private:
-    Node*head;
-public:
-    SinglyLL(){
+    Dnode* head;
+public: 
+    DoublyLL(){
         head= NULL;
     }
-    ~SinglyLL(){
-        Node*temp;
+    ~DoublyLL(){
+        Dnode*temp;
         while(head!=NULL){
             temp= head;
-            head= head->next;
+            head=head->next;
             delete temp;
         }
     }
     void display(){
-        Node*temp=head;
-        while(temp!= NULL){
-            cout<<temp->data<<"->";
-            temp= temp->next;
-        }
-        cout<<"NULL"<<endl;
-    }
-    void insertatbegin(int val){
-        Node* newNode = new Node(val);
-        newNode ->next = head;
-        head= newNode;
-    }
-    void insertatend(int val){
-        Node*temp = head;
-        Node* newNode = new Node(val);
-        if(head == NULL){
-            head = newNode;
-            return ;
-        }
-        while (temp != NULL){
-            temp= temp->next;
-        }
-        temp->next = newNode;
-
-    }
-    void insertatmid(int val , int key){
-        Node*temp = head;
-        while(temp!=NULL && temp->data !=key){
-            temp= temp->next;
-        }
-        if(temp== NULL){
-            cout<<"Key Not found"<<endl;
-            return;
-        }
-        Node* newNode = new Node (val);
-        newNode->next = temp->next;
-        temp->next = newNode;
-    }
-    void deleteatbegin(){
         if(head==NULL){
             cout<<"List is empty"<<endl;
             return;
         }
-        Node* temp= head;
-        head= head->next;
-        delete temp;
+        Dnode*temp=head;
+        while(temp!=NULL){
+            cout<<temp->data<<"->";
+            temp=temp->next;
+        }
+        cout<<"NULL"<<endl;
     }
-    void deleteEnd(){
-        if(head == NULL){
+    void displayReverse(){
+        if(head==NULL){
             cout<<"List is empty"<<endl;
             return;
         }
-        if(head->next == NULL){
-            delete head;
-            head = NULL;
-            return;
+        Dnode*temp=head;
+        while(temp!=NULL){
+            temp=temp->next;
         }
-        Node*temp =head;
-        while(temp->next->next !=NULL){
+        while(temp!=NULL){
+            cout<<temp->data<<"->";
+            temp=temp->prev;
+            
+        }
+        cout << "NULL" << endl;
+    }
+    void insertatbegin(int val){
+        Dnode*newNode = new Dnode(val);
+        newNode->next = head;
+        if(head !=NULL){
+            head->prev = newNode;
+        }
+        newNode->next = head;
+        head =newNode;
+    }
+    void insertafter(int key, int value){
+        Dnode* temp=head;
+        while(temp!=NULL && temp->data !=key){
             temp = temp->next;
         }
-        Node* last=temp->next;
-        temp->next = NULL;
-        delete last;
+        if(temp == NULL){
+            cout<<"key not found"<<endl;
+            return;
+        }
+        Dnode* newNode = new Dnode(value);
+        newNode->prev = temp;
+        newNode->next = temp->next;
+        if(temp->next!= NULL){
+            temp->next->prev = newNode;
+        }
+        temp->next =newNode;
+    }
+    void insertend(int value){
+        Dnode* newNode=new Dnode(value);
+        if(head ==NULL){
+            head= newNode;
+            return;
+        }
+        Dnode* temp= head;
+        while(temp->next!=NULL){
+            temp = temp->next;
+        }
+        newNode->prev = temp;
+        temp->next = newNode;
     }
 };
