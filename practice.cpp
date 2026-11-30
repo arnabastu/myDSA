@@ -1,94 +1,46 @@
 #include <iostream>
 using namespace std;
-class Dnode{
+class Node{
 public:
     int data;
-    Dnode* prev , *next;
-    Dnode(int value){
-        data = value;
-        prev = next = NULL;
+    Node*next;
+    Node(int val){
+        data = val;
+        next = NULL;
     }
 };
-class DoublyLL{
+class Stacklist{
 private:
-    Dnode* head;
-public: 
-    DoublyLL(){
-        head= NULL;
+    Node*top;
+public:
+    Stacklist(){
+        top = NULL;
     }
-    ~DoublyLL(){
-        Dnode*temp;
-        while(head!=NULL){
-            temp= head;
-            head=head->next;
+    ~Stacklist(){
+        Node* temp;
+        while(top!= NULL){
+            temp = top;
+            top = top->next;
             delete temp;
         }
     }
-    void display(){
-        if(head==NULL){
-            cout<<"List is empty"<<endl;
-            return;
-        }
-        Dnode*temp=head;
-        while(temp!=NULL){
-            cout<<temp->data<<"->";
-            temp=temp->next;
-        }
-        cout<<"NULL"<<endl;
+    bool isEmpty(){
+        return top == NULL;
     }
-    void displayReverse(){
-        if(head==NULL){
-            cout<<"List is empty"<<endl;
-            return;
-        }
-        Dnode*temp=head;
-        while(temp!=NULL){
-            temp=temp->next;
-        }
-        while(temp!=NULL){
-            cout<<temp->data<<"->";
-            temp=temp->prev;
-            
-        }
-        cout << "NULL" << endl;
+    void push(int val){
+        Node* newNode = new Node(val);
+        newNode->next = top;
+        top = newNode;
     }
-    void insertatbegin(int val){
-        Dnode*newNode = new Dnode(val);
-        newNode->next = head;
-        if(head !=NULL){
-            head->prev = newNode;
+    int pop(){
+        if (isEmpty()){
+            cout<<"Stack Underflow"<<endl;
+            return -1;
         }
-        newNode->next = head;
-        head =newNode;
+        Node * temp = top;
+        int val = temp->data;
+        top = top->next;
+        delete temp;
+        return val;
     }
-    void insertafter(int key, int value){
-        Dnode* temp=head;
-        while(temp!=NULL && temp->data !=key){
-            temp = temp->next;
-        }
-        if(temp == NULL){
-            cout<<"key not found"<<endl;
-            return;
-        }
-        Dnode* newNode = new Dnode(value);
-        newNode->prev = temp;
-        newNode->next = temp->next;
-        if(temp->next!= NULL){
-            temp->next->prev = newNode;
-        }
-        temp->next =newNode;
-    }
-    void insertend(int value){
-        Dnode* newNode=new Dnode(value);
-        if(head ==NULL){
-            head= newNode;
-            return;
-        }
-        Dnode* temp= head;
-        while(temp->next!=NULL){
-            temp = temp->next;
-        }
-        newNode->prev = temp;
-        temp->next = newNode;
-    }
-};
+}
