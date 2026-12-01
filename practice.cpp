@@ -3,44 +3,57 @@ using namespace std;
 class Node{
 public:
     int data;
-    Node*next;
+    Node* next;
     Node(int val){
         data = val;
         next = NULL;
     }
 };
-class Stacklist{
+class cirularLL{
 private:
-    Node*top;
+    Node*front , *rear;
 public:
-    Stacklist(){
-        top = NULL;
+    cirularLL(){
+        front = rear = NULL;
     }
-    ~Stacklist(){
+    ~cirularLL(){
+        if(front == NULL){return;}
+        rear ->next =NULL;
         Node* temp;
-        while(top!= NULL){
-            temp = top;
-            top = top->next;
+        while(front!= NULL){
+            temp = front;
+            front = front->next;
             delete temp;
         }
+        rear = NULL;
     }
-    bool isEmpty(){
-        return top == NULL;
+    bool isempty(){
+        return front == NULL;
     }
-    void push(int val){
-        Node* newNode = new Node(val);
-        newNode->next = top;
-        top = newNode;
+    void enqueue(int val){
+        Node* newNode = new Node(value);
+        if(isempty()){
+            front = rear = newNode;
+            rear->next = front;
+            return;
+        }
+        rear->next = newNode;
+        rear = newNode;
+        rear->next = front;
     }
-    int pop(){
-        if (isEmpty()){
-            cout<<"Stack Underflow"<<endl;
+    int dequeue(){
+        if(isempty()){
+            cout<<"Queue Underflow"<<endl;
             return -1;
         }
-        Node * temp = top;
-        int val = temp->data;
-        top = top->next;
+        Node* temp=front;
+        int value = temp->data;
+        if(front == rear){front = rear = NULL;}
+        else{
+            front=front->next;
+            rear ->next = front;
+        }
         delete temp;
-        return val;
+        return value;
     }
 }
