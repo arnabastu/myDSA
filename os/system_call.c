@@ -6,19 +6,18 @@
 int main(){
     int pid;
     pid = fork();
-
     if(pid<0){
-        printf("Fork Failed")
+        printf("Fork Failed");
     }
     else if(pid == 0){
-        printf{"Child Process\n"};
-        printf("Child Process ID: %d\n", getpid());
+        printf("Child Process: ");
+        printf("Child Process ID: " , getpid());
         exit(0);
     }
     else{
         wait(NULL);
-        printf("Parent Process\n");
-        printf("Child Process ID: %d\n", getpid());
+        printf("Parent Process");
+        printf("Parent Process ID: ", getpid());
         close(1);
     }
     return 0;
